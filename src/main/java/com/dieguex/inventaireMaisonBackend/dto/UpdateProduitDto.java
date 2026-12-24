@@ -9,7 +9,7 @@ import java.util.UUID;
 
 public record UpdateProduitDto(
         @NotNull(message = "La quantité ne peut pas être nulle")
-        int quantite,
+        double quantite,
         @NotNull(message = "La quantité minimale ne peut pas être nulle")
         @Min(value = 0, message = "La quantité minimale doit être supérieure ou égale à zéro")
         double quantiteMinimal,

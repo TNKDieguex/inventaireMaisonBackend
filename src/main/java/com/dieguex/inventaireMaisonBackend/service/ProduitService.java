@@ -66,7 +66,7 @@ public class ProduitService {
     }
 
     @Transactional(rollbackFor = ProduitException.class)
-    public Optional<ProduitDto> modifierQuantiteProduit(UUID produitUuid, int nouvelleQuantite, UUID familleUuid) throws ProduitException {
+    public Optional<ProduitDto> modifierQuantiteProduit(UUID produitUuid, double nouvelleQuantite, UUID familleUuid) throws ProduitException {
         Produit produit = produitRepository.findByUuidAndFamilleUuid(produitUuid, familleUuid).orElseThrow(
                 () -> new ProduitException("Produit introuvable ou accès refusé"));
 
